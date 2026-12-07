@@ -21,6 +21,8 @@ permalink: /projects/
   <div class="entry-body">
     {% if post.website %}
     <a class="entry-title" href="{{ post.website }}">{{ post.title }}</a>
+    {% elsif post.writeup %}
+    <a class="entry-title" href="{{ post.url }}">{{ post.title }}</a>
     {% else %}
     <div class="entry-title">{{ post.title }}</div>
     {% endif %}
@@ -29,6 +31,7 @@ permalink: /projects/
     </div>
     <div class="entry-desc">{{ post.excerpt | strip_html | strip }}</div>
     <div class="entry-links">
+      {% if post.writeup %}<a href="{{ post.url }}">write-up</a>{% endif %}
       {% if post.website %}<a href="{{ post.website }}">website</a>{% endif %}
       {% if post.paper %}<a href="{{ post.paper }}">paper</a>{% endif %}
       {% if post.patent %}<a href="{{ post.patent }}">patent</a>{% endif %}

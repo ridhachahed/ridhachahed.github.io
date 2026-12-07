@@ -211,7 +211,8 @@ a:hover { color: var(--accent-warm); }
 .term-input-wrap {
   position: relative;
   flex: 1;
-  display: inline-block;
+  display: flex;
+  align-items: center;
   min-width: 0;
 }
 #term-input {
@@ -224,6 +225,9 @@ a:hover { color: var(--accent-warm); }
   font-size: 13.5px;
   caret-color: transparent;
   padding: 0;
+  margin: 0;
+  line-height: inherit;
+  min-width: 0;
 }
 .term-measure {
   position: absolute;
@@ -233,14 +237,16 @@ a:hover { color: var(--accent-warm); }
   white-space: pre;
   font-family: var(--font-mono);
   font-size: 13.5px;
+  letter-spacing: inherit;
   pointer-events: none;
 }
 .term-cursor {
   position: absolute;
   left: 0;
-  top: 0.05em;
-  width: 0.6em;
-  height: 1.05em;
+  top: 50%;
+  width: 0.5em;
+  height: 1.1em;
+  transform: translateY(-50%);
   background: var(--term-prompt);
   pointer-events: none;
   border-radius: 1px;
@@ -508,7 +514,7 @@ a.entry-title:hover { color: var(--accent); }
   margin-bottom: 18px;
 }
 .post pre code { background: none; border: 0; padding: 0; }
-.post img { max-width: 100%; border-radius: var(--radius-sm); }
+.post img { display: block; max-width: 100%; height: auto; margin: 22px auto; border-radius: var(--radius-sm); }
 .back-link {
   display: inline-block;
   font-family: var(--font-mono);
